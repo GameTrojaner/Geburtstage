@@ -32,6 +32,7 @@ describe('ExportData format', () => {
         defaultNotificationTime: '08:00',
         confirmBeforeWriting: false,
         widgetMaxEntries: 5,
+        weekStartsOn: 'monday',
       },
       notificationSettings: [
         { contactId: 'c1', enabled: true, offsets: [0, 3], time: '09:00' },
@@ -47,6 +48,7 @@ describe('ExportData format', () => {
 
     expect(parsed.version).toBe(1);
     expect(parsed.settings.theme).toBe('dark');
+    expect(parsed.settings.weekStartsOn).toBe('monday');
     expect(parsed.notificationSettings).toHaveLength(2);
     expect(parsed.favorites).toContain('c1');
     expect(parsed.pinned).toContain('c2');

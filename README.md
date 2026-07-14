@@ -254,8 +254,8 @@ Geburtstage/
 │   │   ├── HomeScreen.tsx         # Startseite (gruppierte Geburtstage, Swipe-to-Hide)
 │   │   ├── ContactsScreen.tsx     # Kontakte (Swipe-to-Hide)
 │   │   ├── EditBirthdayScreen.tsx # Geburtstag bearbeiten, Foto-Zoom, Offset-Picker
-│   │   ├── CalendarScreen.tsx     # Kalender (Pan-Geste, Today-FAB, Geburtstag zuweisen)
-│   │   ├── SettingsScreen.tsx     # Einstellungen, Offset-Picker
+│   │   ├── CalendarScreen.tsx     # Kalender (Pan-Geste, Today-FAB, Geburtstag zuweisen, Wochenbeginn)
+│   │   ├── SettingsScreen.tsx     # Einstellungen, Offset-Picker, Wochenbeginn
 │   │   └── HiddenContactsScreen.tsx # Ausgeblendete Kontakte wiederherstellen
 │   ├── services/
 │   │   ├── contacts.ts        # Kontakte-API (lesen/schreiben)
@@ -272,7 +272,8 @@ Geburtstage/
 │   ├── types/
 │   │   └── index.ts           # TypeScript-Interfaces
 │   ├── utils/
-│   │   └── birthday.ts        # Datums-Hilfsfunktionen
+│   │   ├── birthday.ts        # Datums-Hilfsfunktionen
+│   │   └── weekStart.ts       # Wochenbeginn: system/monday/sunday/surprise → firstDay (0-6)
 │   └── widget/
 │       ├── BirthdayWidget.tsx  # Widget-UI
 │       └── widgetTaskHandler.tsx # Widget-Datenlogik
@@ -284,7 +285,8 @@ Geburtstage/
     ├── types.test.ts          # Default-Settings-Tests
     ├── store.test.ts          # Store-Aktionen-Tests
     ├── i18n.test.ts           # Übersetzungs-Vollständigkeit
-    └── export.test.ts         # Export/Import-Format-Tests
+    ├── export.test.ts         # Export/Import-Format-Tests
+    └── week-start.test.ts     # weekStartsOn-Normalisierung + firstDay-Auflösung
 ```
 
 ## Tech Stack
