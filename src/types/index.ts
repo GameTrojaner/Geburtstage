@@ -35,6 +35,7 @@ export interface AppSettings {
   defaultNotificationTime: string;
   confirmBeforeWriting: boolean;
   widgetMaxEntries: number;
+  weekStartsOn: 'system' | 'monday' | 'sunday' | 'surprise';
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -45,6 +46,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   defaultNotificationTime: '09:00',
   confirmBeforeWriting: true,
   widgetMaxEntries: 5,
+  weekStartsOn: 'system',
 };
 
 export interface FavoriteContact {

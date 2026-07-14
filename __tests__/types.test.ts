@@ -8,6 +8,7 @@ describe('DEFAULT_SETTINGS', () => {
     expect(DEFAULT_SETTINGS.defaultNotificationOffsets).toEqual([0]);
     expect(DEFAULT_SETTINGS.defaultNotificationTime).toBe('09:00');
     expect(DEFAULT_SETTINGS.confirmBeforeWriting).toBe(true);
+    expect(DEFAULT_SETTINGS.weekStartsOn).toBe('system');
   });
 
   it('defaultNotificationOffsets contains same-day (0)', () => {
@@ -25,9 +26,11 @@ describe('Type structures', () => {
       defaultNotificationTime: '08:00',
       confirmBeforeWriting: false,
       widgetMaxEntries: 5,
+      weekStartsOn: 'monday',
     };
     expect(settings.theme).toBe('dark');
     expect(settings.defaultNotificationOffsets).toHaveLength(3);
+    expect(settings.weekStartsOn).toBe('monday');
   });
 
   it('NotificationSetting can be created', () => {

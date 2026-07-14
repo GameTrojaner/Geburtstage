@@ -39,6 +39,7 @@ export function SettingsScreen() {
 
   const [themeDialogVisible, setThemeDialogVisible] = useState(false);
   const [langDialogVisible, setLangDialogVisible] = useState(false);
+  const [weekStartDialogVisible, setWeekStartDialogVisible] = useState(false);
   const [offsetDialogVisible, setOffsetDialogVisible] = useState(false);
   const [timeDialogVisible, setTimeDialogVisible] = useState(false);
   const [widgetEntriesDialogVisible, setWidgetEntriesDialogVisible] = useState(false);
@@ -68,6 +69,11 @@ export function SettingsScreen() {
       i18n.changeLanguage(value);
     }
     setLangDialogVisible(false);
+  };
+
+  const handleWeekStartChange = async (value: AppSettings['weekStartsOn']) => {
+    await updateSetting('weekStartsOn', value);
+    setWeekStartDialogVisible(false);
   };
 
   const toggleNotifications = async () => {
@@ -118,6 +124,15 @@ export function SettingsScreen() {
       case 'system': return t('settings.languageSystem');
       case 'de': return t('settings.languageDe');
       case 'en': return t('settings.languageEn');
+    }
+  };
+
+  const getWeekStartLabel = () => {
+    switch (settings.weekStartsOn) {
+      case 'system': return t('settings.weekStartSystem');
+      case 'monday': return t('settings.weekStartMonday');
+      case 'sunday': return t('settings.weekStartSunday');
+      case 'surprise': return t('settings.weekStartSurprise');
     }
   };
 
@@ -234,6 +249,13 @@ export function SettingsScreen() {
             description={getLanguageLabel()}
             left={props => <List.Icon {...props} icon="translate" />}
             onPress={() => setLangDialogVisible(true)}
+          />
+
+          <List.Item
+            title={t('settings.weekStart')}
+            description={getWeekStartLabel()}
+            left={props => <List.Icon {...props} icon="calendar-week" />}
+            onPress={() => setWeekStartDialogVisible(true)}
           />
         </List.Section>
 
@@ -422,6 +444,19 @@ export function SettingsScreen() {
               <RadioButton.Item label={t('settings.languageSystem')} value="system" />
               <RadioButton.Item label={t('settings.languageDe')} value="de" />
               <RadioButton.Item label={t('settings.languageEn')} value="en" />
+            </RadioButton.Group>
+          </Dialog.Content>
+        </Dialog>
+
+        {/* Week Start Dialog */}
+        <Dialog visible={weekStartDialogVisible} onDismiss={() => setWeekStartDialogVisible(false)}>
+          <Dialog.Title>{t('settings.weekStart')}</Dialog.Title>
+          <Dialog.Content>
+            <RadioButton.Group onValueChange={(v) => handleWeekStartChange(v as AppSettings['weekStartsOn'])} value={settings.weekStartsOn}>
+              <RadioButton.Item label={t('settings.weekStartSystem')} value="system" />
+              <RadioButton.Item label={t('settings.weekStartMonday')} value="monday" />
+              <RadioButton.Item label={t('settings.weekStartSunday')} value="sunday" />
+              <RadioButton.Item label={t('settings.weekStartSurprise')} value="surprise" />
             </RadioButton.Group>
           </Dialog.Content>
         </Dialog>

@@ -6,7 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useAppStore } from '../store';
 import { ContactAvatar } from '../components/ContactAvatar';
 import { formatBirthdayISO, getUpcomingAge, formatBirthday } from '../utils/birthday';
-import { useNavigation } from '@react-navigation/native';
+import { getRandomFirstDay, resolveFirstDay } from '../utils/weekStart';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
 import {
@@ -21,7 +22,20 @@ export function CalendarScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { contacts, hidden } = useAppStore();
+  const { contacts, hidden, settings } = useAppStore();
+
+  // 'surprise' re-rolls a new random first day of week every time the calendar screen gains focus.
+  const [surpriseFirstDay, setSurpriseFirstDay] = useState(getRandomFirstDay);
+  useFocusEffect(
+    useCallback(() => {
+      if (settings.weekStartsOn === 'surprise') {
+        setSurpriseFirstDay(getRandomFirstDay());
+      }
+    }, [settings.weekStartsOn])
+  );
+  const firstDay = settings.weekStartsOn === 'surprise'
+    ? surpriseFirstDay
+    : resolveFirstDay(settings.weekStartsOn);
 
   const visibleContacts = useMemo(
     () => contacts.filter(c => !hidden.has(c.contactId)),
@@ -215,6 +229,7 @@ export function CalendarScreen() {
               onMonthChange={handleMonthChange}
               markedDates={markedDates}
               markingType="multi-dot"
+              firstDay={firstDay}
               theme={{
                 calendarBackground: theme.colors.surface,
                 textSectionTitleColor: theme.colors.onSurface,

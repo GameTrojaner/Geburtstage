@@ -2,6 +2,7 @@ import * as SQLite from 'expo-sqlite';
 import { AppSettings, DEFAULT_SETTINGS, NotificationSetting } from '../types';
 import { sanitizeImportData } from '../utils/importSanitizer';
 import { normalizeWidgetMaxEntries } from '../widget/maxEntries';
+import { normalizeWeekStartsOn } from '../utils/weekStart';
 
 const DB_NAME = 'geburtstage.db';
 
@@ -136,6 +137,7 @@ export async function getSettings(): Promise<AppSettings> {
       ? settings.confirmBeforeWriting === 'true'
       : DEFAULT_SETTINGS.confirmBeforeWriting,
     widgetMaxEntries: normalizeWidgetMaxEntries(settings.widgetMaxEntries, DEFAULT_SETTINGS.widgetMaxEntries),
+    weekStartsOn: normalizeWeekStartsOn(settings.weekStartsOn),
   };
 }
 
@@ -157,6 +159,7 @@ export async function saveSettings(settings: AppSettings): Promise<void> {
     ['defaultNotificationTime', settings.defaultNotificationTime],
     ['confirmBeforeWriting', String(settings.confirmBeforeWriting)],
     ['widgetMaxEntries', String(settings.widgetMaxEntries)],
+    ['weekStartsOn', settings.weekStartsOn],
   ];
   for (const [key, value] of entries) {
     await saveSetting(key, value);
@@ -316,6 +319,7 @@ export async function importAllData(data: ExportData, existingContactIds?: Set<s
     ['defaultNotificationTime', sanitized.settings.defaultNotificationTime],
     ['confirmBeforeWriting', String(sanitized.settings.confirmBeforeWriting)],
     ['widgetMaxEntries', String(sanitized.settings.widgetMaxEntries)],
+    ['weekStartsOn', normalizeWeekStartsOn(sanitized.settings.weekStartsOn)],
   ];
 
   await withDbRecovery(database =>

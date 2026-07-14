@@ -71,13 +71,16 @@ E:\Dev\Geburtstage\
 │   │   ├── BirthdayCard.tsx         # Karte mit Avatar, Name, Alter, Tage bis, Pin/Fav-Aktionen
 │   │   ├── ContactAvatar.tsx        # Avatar mit Bild oder Initialen
 │   │   └── OffsetPickerDialog.tsx   # Shared Offset-Picker (Zahl + Einheit: Tage/Wochen/Monate)
+│   ├── utils/
+│   │   └── weekStart.ts             # weekStartsOn-Normalisierung, System-/Zufalls-firstDay (0=So..6=Sa)
 │   ├── screens/
 │   │   ├── HomeScreen.tsx           # FlatList, Gruppen (Pinned/Heute/Woche/Monat/Nächster/Später/Vergangen), Swipe-to-Hide
 │   │   ├── ContactsScreen.tsx       # Searchbar + Chip-Filter + Swipe-to-Hide (Snackbar mit Undo)
 │   │   ├── EditBirthdayScreen.tsx   # Tag/Monat/Jahr inline, Foto-Zoom-Modal, OffsetPickerDialog, prefillDay/prefillMonth
 │   │   ├── CalendarScreen.tsx       # Pan-Geste (folgt Finger, Spring-Animation), Today-FAB, Tag-Toggle,
-│   │   │                            #   Geburtstag zuweisen (Kontakt aus bestehender Liste wählen)
-│   │   ├── SettingsScreen.tsx       # Theme, Sprache, Notifications, OffsetPickerDialog, Export/Import
+│   │   │                            #   Geburtstag zuweisen (Kontakt aus bestehender Liste wählen),
+│   │   │                            #   Wochenbeginn (weekStartsOn, "surprise" rerollt bei jedem Fokus)
+│   │   ├── SettingsScreen.tsx       # Theme, Sprache, Wochenbeginn, Notifications, OffsetPickerDialog, Export/Import
 │   │   └── HiddenContactsScreen.tsx # Vollbild-Ansicht ausgeblendeter Kontakte (FlatList + Show-Button)
 │   ├── navigation/
 │   │   ├── AppNavigator.tsx         # Bottom Tabs (Home, Contacts, Calendar, Settings) + Stack (EditBirthday, HiddenContacts)
@@ -115,6 +118,7 @@ interface AppSettings {
   defaultNotificationOffsets: number[];   // Positiv = exakte Tage; Negativ = Kalendermonate (z.B. -1 = 1 Monat, 7 = 7 Tage)
   defaultNotificationTime: string;        // "09:00"
   confirmBeforeWriting: boolean;
+  weekStartsOn: 'system' | 'monday' | 'sunday' | 'surprise';  // Kalender-Wochenbeginn; "surprise" = zufällig bei jedem Öffnen
 }
 
 interface NotificationSetting {
